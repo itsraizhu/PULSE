@@ -1,0 +1,4 @@
+# Use Rust's bundled self-contained MinGW linker on x86_64-pc-windows-gnu.
+# Avoids external MinGW spec-file quoting failures when the Windows user profile path contains spaces.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-self-contained=yes"]

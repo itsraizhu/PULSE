@@ -1,0 +1,71 @@
+# PULSE — System Resource Intelligence
+# Default configuration file. All values shown below match `PulseConfig::default()`.
+
+[collection]
+# Interval between system telemetry samples in milliseconds (250..=300000).
+sampling_interval_ms = 2000
+# Number of top processes to persist per sample (0..=100).
+persist_top_processes = 10
+
+[collectors]
+# Enable or disable individual telemetry collectors.
+cpu = true
+memory = true
+disk = true
+network = true
+process = true
+
+[storage]
+# Optional override for the SQLite database path.
+# When omitted, PULSE uses the platform-default data directory.
+# database_path = "/path/to/pulse.db"
+
+# Number of days to retain raw telemetry samples (1..=3650).
+retention_days = 7
+# Number of days to retain alert history (1..=3650).
+alert_retention_days = 30
+# Maximum SQLite database size budget in megabytes (16..=1048576).
+max_db_size_mb = 256
+
+[tui]
+# Terminal UI redraw cadence in milliseconds (50..=5000).
+refresh_interval_ms = 250
+
+[logging]
+# Default log verbosity: "trace", "debug", "info", "warn", or "error".
+level = "info"
+# Optional log file path (primarily used in TUI mode to avoid stderr corruption).
+# log_file = "/path/to/pulse.log"
+
+[analytics]
+# Rolling window size (in samples) used to compute metric baselines (5..=10000).
+baseline_window_samples = 30
+# Minimum samples required before anomaly detection activates (3..=baseline_window_samples).
+min_baseline_samples = 15
+# Z-score threshold above which a sample is flagged as anomalous (0.5..=20.0).
+anomaly_z_threshold = 3.0
+
+[alerts]
+# Minimum seconds between repeated alerts for the same condition (0..=86400).
+cooldown_secs = 300
+
+[alerts.cpu]
+warning_pct = 80.0
+critical_pct = 92.0
+hysteresis_pct = 5.0
+
+[alerts.memory]
+warning_pct = 80.0
+critical_pct = 92.0
+hysteresis_pct = 4.0
+
+[alerts.disk]
+warning_pct = 85.0
+critical_pct = 95.0
+hysteresis_pct = 2.0
+
+[alerts.network]
+# Set to 0 to disable rate-based network alerts.
+warning_bytes_per_sec = 0
+critical_bytes_per_sec = 0
+hysteresis_bytes_per_sec = 0
